@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quots — Personal Quotes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>Quots</h1>
+      <p class="subtitle">Store quotes you like.</p>
+    </header>
+
+    <main>
+      <section class="quote-form-section" aria-labelledby="form-heading">
+        <h2 id="form-heading" class="visually-hidden">Add or edit a quote</h2>
+        <form id="quote-form" class="quote-form">
+          <input type="hidden" id="quote-id">
+
+          <label for="quote-text">Quote</label>
+          <textarea id="quote-text" rows="3" placeholder="Type or paste a quote..." required></textarea>
+
+          <label for="quote-author">Author</label>
+          <input type="text" id="quote-author" placeholder="Author name">
+
+          <label for="quote-tags">Tags</label>
+          <input type="text" id="quote-tags" placeholder="philosophy, stoicism (comma-separated)">
+
+          <div class="form-actions">
+            <button type="submit" id="save-btn">Save quote</button>
+            <button type="button" id="cancel-btn" class="secondary hidden">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="toolbar" aria-label="Quote tools">
+        <div class="search-box">
+          <label for="search-input" class="visually-hidden">Search quotes</label>
+          <input type="search" id="search-input" placeholder="Search quotes or authors...">
+        </div>
+
+        <div class="filter-box">
+          <label for="tag-filter" class="visually-hidden">Filter by tag</label>
+          <select id="tag-filter">
+            <option value="">All tags</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="random-btn" class="secondary">Random quote</button>
+          <button type="button" id="export-btn" class="secondary">Export</button>
+          <label class="file-btn secondary">
+            Import
+            <input type="file" id="import-input" accept=".json,application/json" hidden>
+          </label>
+        </div>
+      </section>
+
+      <section class="random-section" id="random-section" hidden>
+        <h2>Random quote</h2>
+        <blockquote id="random-quote"></blockquote>
+      </section>
+
+      <section class="quotes-list-section" aria-labelledby="list-heading">
+        <div class="list-header">
+          <h2 id="list-heading">Your quotes</h2>
+          <span id="quote-count" class="count">0 quotes</span>
+        </div>
+        <div id="quotes-list" class="quotes-list"></div>
+      </section>
+
+      <div id="status-message" class="status-message" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
